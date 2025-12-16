@@ -14,17 +14,31 @@ const TodoItem = ({ item, onDeleteItem, index, onToggleCheck }) => {
 
       <div
         className={`text-base transition-all ${
-          item.checked ? 'text-gray-400 line-through' : 'text-white'
+          item.checked ? 'text-gray-600 line-through' : 'text-white'
         }`}
       >
         <span>{item.text}</span>
       </div>
       <div>
         <button
-          className='text-red-400 hover:text-red-500 font-bold text-lg transition-all'
+          className='text-red-400 hover:text-red-500 font-bold text-lg transition-all cursor-pointer'
           onClick={() => onDeleteItem(index)}
         >
-          X
+          <svg
+            class='h-6 w-6'
+            xmlns='http://www.w3.org/2000/svg'
+            fill='none'
+            viewBox='0 -1 20 20'
+            stroke='currentColor'
+            aria-hidden='true'
+          >
+            <path
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              stroke-width='2'
+              d='M6 18L18 6M6 6l12 12'
+            />
+          </svg>
         </button>
       </div>
     </div>

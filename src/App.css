@@ -1,5 +1,16 @@
 @import 'tailwindcss';
 
 @tailwind base;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--primary);
+}
+
+:root {
+  --primary: #fff;
+  --secondary: oklch(68.5% 0.169 237.323);
+}
+
 @tailwind components;
 @tailwind utilities;

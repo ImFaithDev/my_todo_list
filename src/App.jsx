@@ -1,9 +1,8 @@
-import React, { useDebugValue, useEffectEvent, useState } from 'react';
-import { useEffect } from 'react';
+import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TodoForm from './components/TodoForm';
 import Input from './components/Input';
 import './App.css';
-import TodoItem from './components/todoItem';
 
 function App() {
   const [inputValue, setInputValue] = useState('');
@@ -12,12 +11,7 @@ function App() {
     return saved ? saved : [];
   });
 
-  // useEffect(() => {
-  //   const saved = JSON.parse(localStorage.getItem('todoItems')) || [];
-  //   console.log('📥 خوانده شد:', saved);
-  //   setTodos(saved);
-  // }, []);
-
+  //I used a custom hook here just to show how they work//
   const useDebouncedLocalStorage = (key, value, delay = 500) => {
     useEffect(() => {
       const timer = setTimeout(() => {
@@ -30,17 +24,14 @@ function App() {
 
   useDebouncedLocalStorage('todoItems', todos);
 
-  // useEffect(() => {
-  //   localStorage.setItem('todoItems', JSON.stringify(todos));
-  // }, [todos]);
-
+  //I used early return to prevent empty string as a todo item and further bugs//
   const handleAdd = () => {
     if (inputValue.trim() === '') return;
     const newTodo = { text: inputValue.trim(), checked: false };
     setTodos((prevTodos) => [...prevTodos, newTodo]);
     setInputValue('');
   };
-
+  //User can use "Enter" to add items to the list//
   const handleKeypress = (e) => {
     if (e.key === 'Enter') {
       handleAdd();
@@ -57,6 +48,11 @@ function App() {
     );
     setTodos(updated);
   };
+  //input is active on mount//
+  const inputRef = useRef();
+  useEffect(() => {
+    inputRef.current.focus();
+  }, []);
 
   return (
     <div
@@ -72,6 +68,7 @@ function App() {
           onKeypress={handleKeypress}
           setInputValue={setInputValue}
           inputValue={inputValue}
+          inputRef={inputRef}
         />
         <TodoForm
           todos={todos}

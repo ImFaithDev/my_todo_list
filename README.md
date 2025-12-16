@@ -1,6 +1,6 @@
 # 📝 Todo List App
 
-A simple and elegant **Todo List** application built with **React**, **Vite**, and **Tailwind CSS**.  
+A simple and elegant Todo List application built with React, Vite, and Tailwind CSS.  
 All tasks are saved in **localStorage**, so your data remains even after refreshing the page.
 
 ## Features
