@@ -31,12 +31,18 @@ function App() {
     setTodos((prevTodos) => [...prevTodos, newTodo]);
     setInputValue('');
   };
-  //User can use "Enter" to add items to the list//
-  const handleKeypress = (e) => {
-    if (e.key === 'Enter') {
-      handleAdd();
-    }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    handleAdd();
   };
+
+  //User can use "Enter" to add items to the list//
+  // const handleKeypress = (e) => {
+  //   if (e.key === 'Enter') {
+  //     handleAdd();
+  //   }
+  // };
 
   const handleDeleteItem = (indexToRemove) => {
     setTodos(todos.filter((_, index) => index !== indexToRemove));
@@ -64,8 +70,7 @@ function App() {
           My Todo List
         </p>
         <Input
-          onAdd={handleAdd}
-          onKeypress={handleKeypress}
+          onSubmit={handleSubmit}
           setInputValue={setInputValue}
           inputValue={inputValue}
           inputRef={inputRef}
